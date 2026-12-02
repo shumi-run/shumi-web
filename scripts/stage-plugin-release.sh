@@ -12,17 +12,15 @@ archive=$1
 tag=$2
 name=${archive##*/}
 case "$name" in
-    session-shuffle-*) id=session-shuffle ;;
-    todays-focus-*) id=todays-focus ;;
-    *) fail "Unknown plugin archive: $name" ;;
-esac
-case "$name" in
     *-source.tar.gz) kind=source; label=Source ;;
     *-linux-x86_64.tar.gz) kind=linux-x86_64; label='Linux x86_64' ;;
     *) fail "Unsupported plugin archive: $name" ;;
 esac
-version=${name#"$id-"}
-version=${version%"-$kind.tar.gz"}
+stem=${name%"-$kind.tar.gz"}
+version=${stem##*-}
+id=${stem%-"$version"}
+printf '%s\n' "$id" | LC_ALL=C grep -Eq '^[a-z0-9]+(-[a-z0-9]+)*$' ||
+    fail "Invalid plugin ID: $id"
 semver='^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
 printf '%s\n' "$version" | LC_ALL=C grep -Eq "$semver" ||
     fail "Expected a stable plugin release version: $version"
