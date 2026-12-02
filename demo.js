@@ -8,10 +8,14 @@ const filters = [
 
 const sessions = [
   {
-    id: "search", title: "Fix search tests", provider: "Codex", status: "Working", tone: "working",
+    id: "search", title: "Fix search tests", provider: "Codex", status: "Ready", tone: "ready",
     host: "local", project: "web", branch: "main",
     prompt: "Add a regression test for search when a project has no sessions.",
-    reply: "I reproduced the empty-project case. I’m adding a regression test for the empty result view.",
+    reply: "The new regression test covers the empty-project case.",
+    linkedReply: {
+      author: "Claude Code",
+      text: "The empty state is clear and the normal results path still passes.",
+    },
   },
   {
     id: "review", title: "Review release", provider: "Codex", status: "Needs input", tone: "input",
@@ -26,10 +30,10 @@ const sessions = [
     reply: "I updated the install guide to show the executable and plugins directory side by side.",
   },
   {
-    id: "archive", title: "Check archive contents", provider: "Claude Code", status: "Ready", tone: "ready",
+    id: "archive", title: "Check archive contents", provider: "Claude Code", status: "Working", tone: "working",
     host: "build", project: "release", branch: "main",
     prompt: "List the files we expect in the release archive.",
-    reply: "The archive should include the shumi-tui executable, license notices, and the bundled plugins directory.",
+    reply: "I’m checking the executable, license notices, and bundled plugins against the release manifest.",
   },
 ];
 
@@ -40,7 +44,7 @@ const count = document.querySelector("#session-count");
 const conversation = document.querySelector("#conversation");
 const inbox = document.querySelector("#inbox-dialog");
 const inboxList = document.querySelector("#inbox-list");
-const help = document.querySelector("#help-dialog");
+const openHandoff = document.querySelector("#open-handoff");
 
 let activeSession = sessions[0].id;
 
@@ -62,10 +66,15 @@ function statusLabel(session) {
   return element("span", `status status-${session.tone}`, session.status);
 }
 
+function providerLabel(session) {
+  const provider = session.linkedReply ? `${session.provider} + ${session.linkedReply.author}` : session.provider;
+  return element("span", "provider", provider);
+}
+
 function sessionRow(session) {
   const button = row(session.id, "session-row");
   const meta = element("span", "session-meta");
-  meta.append(statusLabel(session), element("span", "provider", session.provider));
+  meta.append(statusLabel(session), providerLabel(session));
   button.append(element("span", "row-title", session.title), meta);
   return button;
 }
@@ -104,7 +113,7 @@ function selectSession(id) {
   const session = sessions.find(item => item.id === id);
   const header = element("div", "conversation-header");
   const meta = element("div", "conversation-meta");
-  meta.append(statusLabel(session), element("span", "provider", session.provider));
+  meta.append(statusLabel(session), providerLabel(session));
   header.append(
     element("h4", "", session.title),
     element("p", "", `${label(session.host)} / ${label(session.project)} · ${session.branch}`),
@@ -113,7 +122,13 @@ function selectSession(id) {
 
   const messages = element("div", "messages");
   messages.append(message("You", session.prompt), message(session.provider, session.reply));
+  if (session.linkedReply) {
+    const linkedMessage = message(session.linkedReply.author, session.linkedReply.text);
+    linkedMessage.classList.add("message-claude");
+    messages.append(linkedMessage);
+  }
   conversation.replaceChildren(header, messages);
+  openHandoff.hidden = !session.linkedReply;
 }
 
 function selectFilter(id, preferredSession = activeSession) {
@@ -164,21 +179,23 @@ wireList(inboxList, id => {
   sessionList.querySelector('[aria-pressed="true"]').focus();
 }, false);
 
-const openInbox = document.querySelector("#open-inbox");
-const openHelp = document.querySelector("#open-help");
-openInbox.addEventListener("click", () => inbox.showModal());
-openHelp.addEventListener("click", () => help.showModal());
+const shortcuts = new Map([
+  ["i", [document.querySelector("#open-inbox"), inbox]],
+  ["t", [document.querySelector("#open-tasks"), document.querySelector("#tasks-dialog")]],
+  ["s", [openHandoff, document.querySelector("#handoff-dialog")]],
+  ["?", [document.querySelector("#open-help"), document.querySelector("#help-dialog")]],
+]);
+
+for (const [button, dialog] of shortcuts.values()) {
+  button.addEventListener("click", () => dialog.showModal());
+}
 
 demo.addEventListener("keydown", event => {
   if (event.altKey || event.ctrlKey || event.metaKey || event.repeat) return;
-  if (event.key === "?") {
-    event.preventDefault();
-    help.showModal();
-  }
-  if (event.key.toLowerCase() === "i") {
-    event.preventDefault();
-    inbox.showModal();
-  }
+  const shortcut = shortcuts.get(event.key.toLowerCase());
+  if (!shortcut || shortcut[0].hidden) return;
+  event.preventDefault();
+  shortcut[1].showModal();
 });
 
 document.querySelector("#demo-actions").hidden = false;

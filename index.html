@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101418">
-  <meta name="description" content="Shumi is a terminal dashboard for Codex and Claude Code sessions across local and SSH hosts.">
-  <title>Shumi — A terminal dashboard for Codex, Claude Code and More</title>
+  <meta name="theme-color" content="#131612">
+  <meta name="description" content="Manage Codex and Claude Code from one terminal workspace. Review sessions across local and SSH hosts, hand work between agents, and queue tasks by project.">
+  <title>Shumi — One terminal workspace for Codex and Claude Code</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="styles.css">
   <script src="demo.js" defer></script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header" id="top">
     <div class="wrap header-inner">
@@ -27,34 +27,44 @@
   <main class="wrap" id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true">$</span> shumi-tui</p>
-        <h1 id="hero-title">A terminal dashboard<br class="hero-break"> for <em>Codex</em> and <em>Claude Code<span class="hero-period">.</span></em></h1>
-        <p class="intro">Browse projects, review conversations, and resume sessions across your machine and SSH hosts.</p>
+        <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Terminal workspace</p>
+        <h1 id="hero-title">Your agent work<br>in <em>one terminal.</em></h1>
+        <p class="intro">Manage Codex and Claude Code across local and SSH projects. See what needs you, hand off work between agents, and queue tasks for when a project is idle.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#demo">Try the demo</a>
-          <a class="button button-secondary" href="#install">Install Shumi</a>
+          <a class="button button-primary" href="#install">Install Shumi</a>
+          <a class="button button-secondary" href="#demo">Try the demo</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="art-frame">
-          <div class="pixel-mark">
-            <i></i><i></i><i></i><i></i><i></i>
-          </div>
+      <aside class="handoff-card" aria-labelledby="handoff-card-title">
+        <div class="handoff-card-bar">
+          <h2 id="handoff-card-title"><kbd>S</kbd> Agent handoff</h2>
+          <span>Example</span>
         </div>
-      </div>
+        <div class="handoff-card-body">
+          <ol class="agent-route" aria-label="Handoff from Codex to Claude Code">
+            <li><span>From</span>Codex</li>
+            <li><span>To</span>Claude Code</li>
+          </ol>
+          <dl class="checkpoint">
+            <dt>Checkpoint</dt>
+            <dd>Regression test added. Review the empty-results behavior before merging.</dd>
+          </dl>
+          <p class="handoff-directory">Local <span aria-hidden="true">/</span> shumi-web</p>
+        </div>
+      </aside>
     </section>
 
     <section class="install" id="install" aria-labelledby="install-title">
       <h2 id="install-title">Install Shumi</h2>
       <div class="install-panel">
-        <p class="platforms">Linux x86-64 (glibc 2.39 or newer)</p>
+        <p class="platforms">Linux x86-64 <span>·</span> glibc 2.39 or newer</p>
         <div class="command">
           <span aria-hidden="true">$</span>
           <code id="install-command">curl -fsSL https://shumi.run/install.sh | sh</code>
           <button class="terminal-button" id="copy-command" type="button" hidden>Copy</button>
         </div>
         <p class="sr-only" id="copy-feedback" role="status"></p>
-        <p>Run <code>shumi-tui</code> after installation. To update, run the installer again.</p>
+        <p>Install and authenticate the agent CLI on each host you want to use. Run <code>shumi-tui</code> to open the dashboard or rerun the installer to update it.</p>
       </div>
     </section>
 
@@ -66,6 +76,7 @@
         </div>
         <div class="terminal-actions" id="demo-actions" hidden>
           <button class="terminal-button" type="button" id="open-inbox"><kbd>I</kbd> Inbox</button>
+          <button class="terminal-button" type="button" id="open-tasks"><kbd>T</kbd> Tasks</button>
           <button class="terminal-button" type="button" id="open-help"><kbd>?</kbd> Help</button>
         </div>
       </header>
@@ -82,10 +93,10 @@
         <section class="pane sessions-pane" aria-labelledby="sessions-heading">
           <h3 id="sessions-heading">Sessions <span id="session-count"></span></h3>
           <div id="session-list">
-            <p class="placeholder-row">Fix search tests <span class="status status-working">Working</span></p>
+            <p class="placeholder-row">Fix search tests <span class="status status-ready">Ready · Linked</span></p>
             <p class="placeholder-row">Review release <span class="status status-input">Needs input</span></p>
             <p class="placeholder-row">Update install docs <span class="status status-unread">Unread</span></p>
-            <p class="placeholder-row">Check archive contents <span class="status">Ready</span></p>
+            <p class="placeholder-row">Check archive contents <span class="status status-working">Working</span></p>
           </div>
         </section>
         <section class="pane conversation-pane" aria-labelledby="conversation-heading">
@@ -97,9 +108,11 @@
             </div>
             <div class="messages">
               <div class="message"><p class="message-author">You</p><p>Add a regression test for search when a project has no sessions.</p></div>
-              <div class="message"><p class="message-author">Codex</p><p>I reproduced the empty-project case. I’m adding a regression test for the empty result view.</p></div>
+              <div class="message"><p class="message-author">Codex</p><p>The new regression test covers the empty-project case.</p></div>
+              <div class="message message-claude"><p class="message-author">Claude Code</p><p>The empty state is clear and the normal results path still passes.</p></div>
             </div>
           </div>
+          <button class="terminal-button preview-handoff" id="open-handoff" type="button" hidden><kbd>S</kbd> Preview handoff</button>
         </section>
       </div>
 
@@ -111,21 +124,60 @@
     </section>
 
     <section class="workflow" id="workflow" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">What Shumi does</h2>
-      <dl class="workflow-list">
-        <div>
-          <dt><span class="feature-icon" aria-hidden="true">⌘</span> Find sessions across hosts</dt>
-          <dd>Browse Codex and Claude Code conversations by project on your machine and configured SSH hosts.</dd>
-        </div>
-        <div>
-          <dt><span class="feature-icon" aria-hidden="true">!</span> Review work in the Attention Inbox</dt>
-          <dd>See sessions that need input, failed, or have unread results.</dd>
-        </div>
-        <div>
-          <dt><span class="feature-icon" aria-hidden="true">&gt;_</span> Resume in an embedded terminal</dt>
-          <dd>Open the selected agent from the dashboard and pick up in the session’s working directory.</dd>
-        </div>
-      </dl>
+      <header class="workflow-header">
+        <h2 id="workflow-title">Work across agents and projects</h2>
+        <a class="button button-secondary" href="#demo">Explore the demo</a>
+      </header>
+      <div class="workflow-features">
+        <article class="workflow-feature">
+          <div class="workflow-copy">
+            <h3>Pick up where the other agent left off</h3>
+            <p>Pass an editable checkpoint and recent messages between Codex and Claude Code in the same working directory. In a shared conversation, see both agents’ replies in one timeline and choose who gets the next prompt.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample handoff <kbd>S</kbd></figcaption>
+            <dl class="workflow-preview-data">
+              <div><dt>From</dt><dd class="workflow-codex">Codex</dd></div>
+              <div><dt>To</dt><dd class="workflow-claude">Claude Code</dd></div>
+            </dl>
+            <p class="workflow-checkpoint"><span>Checkpoint</span> Review the empty state before merging.</p>
+          </figure>
+        </article>
+        <article class="workflow-feature">
+          <div class="workflow-copy">
+            <h3>Queue the next task while the project is busy</h3>
+            <p>Choose an agent and target a new or existing session. Shumi runs queued tasks in order when the project is idle and keeps their results in Tasks.</p>
+            <p class="source-note"><strong>In development.</strong> Date-and-time scheduling and quota-aware queue starts.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample queue <kbd>T</kbd></figcaption>
+            <ul class="workflow-preview-list">
+              <li><span>Check archive contents</span><span class="status status-working">Working</span></li>
+              <li><span>Verify release checksums</span><span class="status status-input">Queued</span></li>
+              <li><span>Draft the update notice</span><span class="status status-ready">Todo</span></li>
+            </ul>
+          </figure>
+        </article>
+        <article class="workflow-feature">
+          <div class="workflow-copy">
+            <h3>See which sessions need your attention</h3>
+            <p>Review input requests, failures, and unread results across local and SSH hosts in the Attention Inbox. Respond to supported Codex approvals from Shumi or resume the session in an embedded terminal.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample Attention Inbox <kbd>I</kbd></figcaption>
+            <ul class="workflow-preview-list">
+              <li><span>Review release <small>Build server · SSH</small></span><span class="status status-input">Needs input</span></li>
+              <li><span>Update install docs <small>Local</small></span><span class="status status-unread">Unread</span></li>
+            </ul>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="extension" aria-labelledby="extension-title">
+      <h2 id="extension-title">Extend your workspace</h2>
+      <p>Use Git Tree to browse branches and recent commits, or use Today’s Focus to plan time across projects.</p>
+      <a class="button button-secondary" href="plugins/">Browse plugins</a>
     </section>
   </main>
 
@@ -145,6 +197,36 @@
     <div id="inbox-list"></div>
   </dialog>
 
+  <dialog id="tasks-dialog" aria-labelledby="tasks-title">
+    <div class="dialog-header">
+      <h2 id="tasks-title">Project tasks</h2>
+      <form method="dialog"><button class="terminal-button" type="submit" autofocus>Close</button></form>
+    </div>
+    <p class="dialog-description">Sample queue · Build server / release-tools</p>
+    <ul class="task-preview">
+      <li><span>Check archive contents</span><span class="status status-working">Working · Claude Code</span></li>
+      <li><span>Verify release checksums</span><span class="status status-input">Queued · Codex</span></li>
+      <li><span>Draft the update notice</span><span class="status status-ready">Todo · Claude Code</span></li>
+    </ul>
+    <p class="dialog-note">When the project is idle and no session needs input, Shumi can start the next queued task.</p>
+  </dialog>
+
+  <dialog id="handoff-dialog" aria-labelledby="handoff-title">
+    <div class="dialog-header">
+      <h2 id="handoff-title">Handoff preview</h2>
+      <form method="dialog"><button class="terminal-button" type="submit" autofocus>Close</button></form>
+    </div>
+    <p class="dialog-description">Sample handoff from Codex to Claude Code · Local / shumi-web</p>
+    <dl class="handoff-preview">
+      <dt>Checkpoint</dt>
+      <dd>Regression test added. Review the empty-results behavior before merging.</dd>
+      <dt>Recent exchange</dt>
+      <dd><strong>You</strong> Add a regression test for search when a project has no sessions.</dd>
+      <dd><strong>Codex</strong> The new regression test covers the empty-project case.</dd>
+    </dl>
+    <p class="dialog-note">In Shumi, you can edit the checkpoint and recent context before sending them.</p>
+  </dialog>
+
   <dialog id="help-dialog" aria-labelledby="help-title">
     <div class="dialog-header">
       <h2 id="help-title">Keyboard shortcuts</h2>
@@ -155,6 +237,8 @@
       <div><dt><kbd>↑</kbd> <kbd>↓</kbd> / <kbd>k</kbd> <kbd>j</kbd></dt><dd>Move through a list</dd></div>
       <div><dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt><dd>Activate a focused control</dd></div>
       <div><dt><kbd>I</kbd></dt><dd>Open the Attention Inbox</dd></div>
+      <div><dt><kbd>T</kbd></dt><dd>Preview the sample task queue</dd></div>
+      <div><dt><kbd>S</kbd></dt><dd>Preview a handoff for the linked sample</dd></div>
       <div><dt><kbd>?</kbd></dt><dd>Open keyboard shortcuts</dd></div>
       <div><dt><kbd>Esc</kbd></dt><dd>Close the dialog</dd></div>
     </dl>
