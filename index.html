@@ -57,13 +57,26 @@
     <section class="install" id="install" aria-labelledby="install-title">
       <h2 id="install-title">Install Shumi</h2>
       <div class="install-panel">
-        <p class="platforms">Linux x86-64 <span>·</span> glibc 2.39 or newer</p>
         <div class="command">
           <span aria-hidden="true">$</span>
           <code id="install-command">curl -fsSL https://shumi.run/install.sh | sh</code>
           <button class="terminal-button" id="copy-command" type="button" hidden>Copy</button>
         </div>
         <p class="sr-only" id="copy-feedback" role="status"></p>
+        <ul class="platforms" aria-label="Direct downloads">
+          <li>
+            <a href="releases/shumi-tui-0.4.1-x86_64-unknown-linux-gnu.tar.gz" download>
+              Download for Linux x86-64
+            </a>
+            <small>glibc 2.39 or newer</small>
+          </li>
+          <li>
+            <a href="releases/shumi-tui-0.4.1-aarch64-unknown-linux-gnu.tar.gz" download>
+              Download for Linux ARM64
+            </a>
+            <small>glibc 2.34 or newer</small>
+          </li>
+        </ul>
         <p>Install and authenticate the agent CLI on each host you want to use. Run <code>shumi-tui</code> to open the dashboard. Rerun the installer to check for updates. Press <kbd>Enter</kbd> at the upgrade prompt to keep your current version.</p>
       </div>
     </section>

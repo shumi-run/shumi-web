@@ -17,7 +17,7 @@ The release scripts and preview use Python 3.11 or later. To preview with archiv
 1. On each platform you’re releasing for, run `./scripts/build-release.sh` in the shumi-tui checkout for the release. It prints the path to the archive in `target/dist/`. Use neutral archive ownership metadata for public bundles.
 2. Attach the finalized archives to a tagged release in `shumi-run/shumi-web`.
 3. In shumi-web, run `sh scripts/stage-release.sh /path/to/shumi-tui-VERSION-TARGET.tar.gz RELEASE_TAG` on the exact archive uploaded. This pins the asset and updates the target’s version and SHA-256 pointer under `releases/`. The local archive copy is ignored by Git.
-4. Update the homepage’s platform list when adding a platform. Commit the updated pointer and manifest together.
+4. Update the homepage’s download link for the target and check its runtime requirement. Commit the link, pointer and manifest together.
 
 The installer selects the archive for the current platform. Each target has its own pointer, so shipping a release for one platform leaves the other platforms on their existing versions until their builds are ready.
 

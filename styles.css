@@ -501,8 +501,22 @@ kbd {
   border: 1px solid var(--line);
   background: var(--panel);
 }
-.platforms { margin-bottom: .55rem; color: var(--mint); font: 600 .875rem/1.35 var(--mono); }
-.platforms span { margin-inline: .2rem; color: var(--muted); }
+.platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  margin: .85rem 0;
+  padding: 0;
+  list-style: none;
+}
+.platforms li { display: grid; gap: .15rem; }
+.platforms a {
+  color: var(--mint);
+  font: 600 .875rem/1.45 var(--mono);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.platforms small { color: var(--muted); }
 .command {
   display: flex;
   align-items: center;
