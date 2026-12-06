@@ -501,17 +501,31 @@ kbd {
   border: 1px solid var(--line);
   background: var(--panel);
 }
+.install-panel .command { margin-top: 0; }
+.platforms-title {
+  margin: 1.15rem 0 .35rem;
+  color: var(--muted);
+  font: 600 .75rem/1.4 var(--mono);
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
 .platforms {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .75rem 1.25rem;
-  margin: .85rem 0;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-.platforms li { display: grid; gap: .15rem; }
+.platforms li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .15rem 1rem;
+  padding: .55rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.platforms li:last-child { padding-bottom: 0; }
 .platforms strong { font: 600 .875rem/1.45 var(--mono); }
-.platforms small { color: var(--muted); }
+.platforms small { color: var(--muted); font: .8125rem/1.45 var(--mono); }
 .command {
   display: flex;
   align-items: center;
