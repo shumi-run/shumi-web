@@ -2,6 +2,8 @@
 
 The static site serves the installer at `https://shumi.run/install.sh`, Shumi TUI bundles under `/releases/`, and plugin downloads under `/plugins/`. The archive files are GitHub Release assets. Git tracks their public paths, versioned asset URLs and SHA-256 digests in [release-assets.tsv](release-assets.tsv).
 
+Rerun the installer to check for updates. When a recognized Shumi launcher points to a different build, the installer asks whether to switch to the published release. The default keeps the current command, including when there is no terminal. To accept an update in an automated setup, run `curl -fsSL https://shumi.run/install.sh | sh -s -- --yes`.
+
 ## Deploy to GitHub Pages
 
 In the shumi-web repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Set the custom domain to `shumi.run` there. The Pages workflow runs on pushes to `main` and can also be run manually.
