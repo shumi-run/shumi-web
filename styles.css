@@ -510,12 +510,7 @@ kbd {
   list-style: none;
 }
 .platforms li { display: grid; gap: .15rem; }
-.platforms a {
-  color: var(--mint);
-  font: 600 .875rem/1.45 var(--mono);
-  text-decoration: underline;
-  text-underline-offset: .2em;
-}
+.platforms strong { font: 600 .875rem/1.45 var(--mono); }
 .platforms small { color: var(--muted); }
 .command {
   display: flex;
