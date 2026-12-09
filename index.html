@@ -10,9 +10,122 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131612">
-  <meta name="description" content="Manage Codex and Claude Code from one terminal workspace. Review sessions across local and SSH hosts, hand work between agents, and queue tasks by project.">
-  <title>Shumi — One terminal workspace for Codex and Claude Code</title>
-  <link rel="icon" href="data:,">
+  <meta name="description" content="Shumi is a terminal workspace (TUI) for Codex and Claude Code. Link agent sessions with shared memory across local and SSH hosts, send Git worktrees between machines, hand work between agents, and queue tasks.">
+  <title>Shumi: Terminal Workspace for Codex and Claude Code with Shared Memory</title>
+  <link rel="canonical" href="https://shumi.run/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shumi">
+  <meta property="og:url" content="https://shumi.run/">
+  <meta property="og:title" content="Shumi: one terminal for Codex and Claude Code">
+  <meta property="og:description" content="Link Codex and Claude Code sessions with shared memory across local and SSH hosts, send Git worktrees between machines, and queue agent tasks from one terminal UI.">
+  <meta property="og:image" content="https://shumi.run/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Shumi: one terminal for Codex and Claude Code, with shared memory, worktree handoff, agent handoff and task queues">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shumi: one terminal for Codex and Claude Code">
+  <meta name="twitter:description" content="Shared memory across agent sessions, local and SSH. Move Git worktrees between hosts. Hand work between agents and queue tasks.">
+  <meta name="twitter:image" content="https://shumi.run/assets/og-image.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="text/markdown" href="https://shumi.run/llms.txt" title="Shumi summary for LLMs and AI agents">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://shumi.run/#website",
+        "url": "https://shumi.run/",
+        "name": "Shumi",
+        "description": "Terminal workspace for Codex and Claude Code."
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://shumi.run/#app",
+        "name": "Shumi TUI",
+        "alternateName": ["Shumi", "shumi-tui"],
+        "url": "https://shumi.run/",
+        "image": "https://shumi.run/assets/og-image.png",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "Terminal user interface for AI coding agents",
+        "operatingSystem": "Linux (x86-64, ARM64)",
+        "softwareVersion": "0.5.0",
+        "installUrl": "https://shumi.run/install.sh",
+        "downloadUrl": "https://shumi.run/install.sh",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Shumi is a Rust terminal dashboard for OpenAI Codex and Anthropic Claude Code sessions. It links two or more agent sessions with shared conversation memory across local and SSH hosts, sends Git worktrees to SSH hosts and brings them back as local branches, hands work between agents with editable checkpoints, and runs per-project task queues locally or on a remote worker.",
+        "featureList": [
+          "Shared memory linking two or more Codex and Claude Code sessions on local and SSH hosts",
+          "Shared memory timeline, editable checkpoint and search",
+          "Send a Git worktree to an SSH host and bring it back as a new local branch",
+          "Copy saved agent sessions back from an SSH host",
+          "Agent handoff between Codex and Claude Code with an editable checkpoint",
+          "Shared conversations with both agents in one timeline",
+          "Attention Inbox for input requests, failures and unread results",
+          "Per-project task queues that run locally or on an SSH worker",
+          "Embedded terminal windows, including Claude Code background sessions",
+          "Git worktree creation, merge review and branch cleanup",
+          "Plugins"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://shumi.run/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is Shumi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shumi is a terminal user interface (TUI) for working with the OpenAI Codex CLI and Anthropic Claude Code. It lists sessions from your machine and SSH hosts in one place, shows which need attention, and lets you resume, prompt, hand off, and queue work. It is free to download."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does shared memory between agent sessions work?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Link two or more saved Codex or Claude Code sessions into a group. They can run on your machine, on the same SSH host, or on different hosts. When you prompt a member through Shumi, the prompt includes the group’s checkpoint and recent messages from the other members. Shumi keeps up to 200 recent turns per member in its local state directory and fetches older history on demand. Unlinking removes the cached copy, and the original sessions stay on their hosts."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I move a Git worktree to a remote server and back?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select a branch and choose Send worktree to SSH host. Shumi transfers the committed history over SSH and freezes the local branch. When the work is done, choose Bring back as new local branch to import the remote commits into a new local branch and worktree. You can then copy the remote agent conversations and continue from a checkpoint."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can Codex and Claude Code work on the same task?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Press S to hand off a session with an editable checkpoint and recent exchanges, or press C to share a conversation so both agents’ replies appear in one timeline and you choose who answers next."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which platforms are supported?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Prebuilt releases are available for Linux x86-64 (glibc 2.39 or newer) and Linux ARM64 (glibc 2.34 or newer). Remote hosts are reached with OpenSSH. Install and sign in to the Codex or Claude Code CLI on each host where you want to run it."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I install or update Shumi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run curl -fsSL https://shumi.run/install.sh | sh. Rerun the installer to check for updates, or run shumi-tui update. Shumi also checks for new releases at most once a day when you launch it."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="demo.js" defer></script>
 </head>
@@ -23,8 +136,9 @@
       <a class="wordmark" href="#top" aria-label="Shumi home"><span class="wordmark-icon" aria-hidden="true">▦</span> shumi<span class="cursor" aria-hidden="true">_</span></a>
       <nav aria-label="Main navigation">
         <a href="#demo">Demo</a>
-        <a href="#workflow">Workflow</a>
+        <a href="#workflow">Features</a>
         <a href="plugins/">Plugins</a>
+        <a href="#faq">FAQ</a>
         <a href="#install">Install</a>
       </nav>
     </div>
@@ -33,9 +147,9 @@
   <main class="wrap" id="main">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Terminal workspace</p>
+        <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Terminal workspace for AI coding agents</p>
         <h1 id="hero-title">Your agent work<br>in <em>one terminal.</em></h1>
-        <p class="intro">Manage Codex and Claude Code across local and SSH projects. See what needs you, hand off work between agents, and queue tasks for when a project is idle.</p>
+        <p class="intro">Manage Codex and Claude Code across local and SSH projects. Link agent sessions with shared memory, move Git worktrees between machines, hand off work between agents, and queue tasks for when a project is idle.</p>
         <div class="hero-actions">
           <a class="button button-primary" href="#install">Install Shumi</a>
           <a class="button button-secondary" href="#demo">Try the demo</a>
@@ -92,6 +206,7 @@
         <div class="terminal-actions" id="demo-actions" hidden>
           <button class="terminal-button" type="button" id="open-inbox"><kbd>I</kbd> Inbox</button>
           <button class="terminal-button" type="button" id="open-tasks"><kbd>T</kbd> Tasks</button>
+          <button class="terminal-button" type="button" id="open-memory"><kbd>W</kbd> Memory</button>
           <button class="terminal-button" type="button" id="open-help"><kbd>?</kbd> Help</button>
         </div>
       </header>
@@ -108,10 +223,10 @@
         <section class="pane sessions-pane" aria-labelledby="sessions-heading">
           <h3 id="sessions-heading">Sessions <span id="session-count"></span></h3>
           <div id="session-list">
-            <p class="placeholder-row">Fix search tests <span class="status status-ready">Ready · Linked</span></p>
+            <p class="placeholder-row">Fix search tests <span class="status status-ready">Ready · Linked</span> <span class="glyph-badge">⧉</span></p>
             <p class="placeholder-row">Review release <span class="status status-input">Needs input</span></p>
             <p class="placeholder-row">Update install docs <span class="status status-unread">Unread</span></p>
-            <p class="placeholder-row">Check archive contents <span class="status status-working">Working</span></p>
+            <p class="placeholder-row">Check archive contents <span class="status status-working">Working</span> <span class="glyph-badge">⧉</span></p>
           </div>
         </section>
         <section class="pane conversation-pane" aria-labelledby="conversation-heading">
@@ -140,10 +255,47 @@
 
     <section class="workflow" id="workflow" aria-labelledby="workflow-title">
       <header class="workflow-header">
-        <h2 id="workflow-title">Work across agents and projects</h2>
+        <h2 id="workflow-title">Work across agents, sessions and machines</h2>
         <a class="button button-secondary" href="#demo">Explore the demo</a>
       </header>
       <div class="workflow-features">
+        <article class="workflow-feature" id="shared-memory">
+          <div class="workflow-copy">
+            <p class="feature-tag">New in 0.5</p>
+            <h3>Shared memory across agent sessions, local and remote</h3>
+            <p>Link two or more Codex and Claude Code sessions into one memory group, whether they run on your machine, on the same SSH host, or on different hosts. Each prompt sent through Shumi carries the group’s checkpoint and recent messages from the other members.</p>
+            <p>Press <kbd>W</kbd> to open Shared Memory. Read every member’s messages in one timeline labeled by host, record decisions and next steps in a shared checkpoint, and search sessions by title, agent, directory or ID. Linked sessions show a <span class="glyph">⧉</span> badge, and <strong>Go to Peer</strong> jumps between members.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample memory group <kbd>W</kbd></figcaption>
+            <ul class="workflow-preview-list">
+              <li><span>Fix search tests <small>Local · Codex</small></span><span class="glyph-badge">⧉ a3f2</span></li>
+              <li><span>Benchmark index <small>Build server · Claude Code</small></span><span class="glyph-badge">⧉ a3f2</span></li>
+              <li><span>Profile query path <small>GPU box · Codex</small></span><span class="glyph-badge">⧉ a3f2</span></li>
+            </ul>
+            <p class="workflow-checkpoint"><span>Checkpoint</span> Index rebuild is 2× faster on Build server @ 9c18dcc. Next: rerun search tests locally.</p>
+          </figure>
+        </article>
+        <article class="workflow-feature" id="move-worktrees">
+          <div class="workflow-copy">
+            <p class="feature-tag">Local ⇄ SSH</p>
+            <h3>Move a worktree to a remote host and bring it back</h3>
+            <p>Send a local Git worktree to an SSH host for a long run. Shumi transfers the committed branch history over SSH, with no Git hosting service in between, and creates the repository on the server if it has no clone. The local branch is frozen until the work comes back.</p>
+            <p>When the remote work is done, bring the branch back as a new local branch and copy its Codex and Claude Code conversations to your machine, then continue from a checkpoint. Pending tasks can move with it, and shared memory stays linked across the trip.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample worktree handoff <kbd>e</kbd></figcaption>
+            <dl class="workflow-preview-data">
+              <div><dt>Local</dt><dd class="workflow-codex">feature/search <small class="status status-input">Frozen</small></dd></div>
+              <div><dt>Build server</dt><dd class="workflow-claude">⇥ Remote run</dd></div>
+            </dl>
+            <ul class="workflow-preview-list">
+              <li><span>Send worktree to SSH host</span><span class="status status-ready">Sent</span></li>
+              <li><span>Bring back as new local branch</span><span class="status status-unread">Ready</span></li>
+              <li><span>Copy agent sessions</span><span class="status status-working">2 sessions</span></li>
+            </ul>
+          </figure>
+        </article>
         <article class="workflow-feature">
           <div class="workflow-copy">
             <h3>Pick up where the other agent left off</h3>
@@ -160,15 +312,15 @@
         </article>
         <article class="workflow-feature">
           <div class="workflow-copy">
-            <h3>Queue the next task while the project is busy</h3>
-            <p>Choose an agent and target a new or existing session. Shumi runs queued tasks in order when the project is idle and keeps their results in Tasks.</p>
-            <p class="source-note"><strong>In development.</strong> Date-and-time scheduling and quota-aware queue starts.</p>
+            <h3>Queue tasks locally or on a remote worker</h3>
+            <p>Choose an agent and target a new or existing session. Shumi runs queued tasks in order when the project is idle, on a schedule, or when quota allows, and keeps their results in Tasks.</p>
+            <p>Send tasks to a Shumi worker on an SSH host so they keep running when your PC is off, or move a pending task to another project or worktree.</p>
           </div>
           <figure class="workflow-preview">
             <figcaption>Sample queue <kbd>T</kbd></figcaption>
             <ul class="workflow-preview-list">
               <li><span>Check archive contents</span><span class="status status-working">Working</span></li>
-              <li><span>Verify release checksums</span><span class="status status-input">Queued</span></li>
+              <li><span>Verify release checksums <small>Build server · Remote queue</small></span><span class="status status-input">Queued</span></li>
               <li><span>Draft the update notice</span><span class="status status-ready">Todo</span></li>
             </ul>
           </figure>
@@ -176,7 +328,7 @@
         <article class="workflow-feature">
           <div class="workflow-copy">
             <h3>See which sessions need your attention</h3>
-            <p>Review input requests, failures, and unread results across local and SSH hosts in the Attention Inbox. Respond to supported Codex approvals from Shumi or resume the session in an embedded terminal.</p>
+            <p>Review input requests, failures, and unread results across local and SSH hosts in the Attention Inbox. Respond to supported Codex approvals from Shumi or resume the session in an embedded terminal. Embedded Claude Code windows start as background sessions, so the work can keep going after you close the window.</p>
           </div>
           <figure class="workflow-preview">
             <figcaption>Sample Attention Inbox <kbd>I</kbd></figcaption>
@@ -194,12 +346,42 @@
       <p>Use Git Tree to browse branches and recent commits, or use Today’s Focus to plan time across projects.</p>
       <a class="button button-secondary" href="plugins/">Browse plugins</a>
     </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq-list">
+        <details>
+          <summary>What is Shumi?</summary>
+          <p>Shumi is a terminal user interface (TUI) for working with the OpenAI Codex CLI and Anthropic Claude Code. It lists sessions from your machine and SSH hosts in one place, shows which need attention, and lets you resume, prompt, hand off, and queue work. It is free to download.</p>
+        </details>
+        <details>
+          <summary>How does shared memory between agent sessions work?</summary>
+          <p>Link two or more saved Codex or Claude Code sessions into a group. They can run on your machine, on the same SSH host, or on different hosts. When you prompt a member through Shumi, the prompt includes the group’s checkpoint and recent messages from the other members. Shumi keeps up to 200 recent turns per member in its local state directory and fetches older history on demand. Unlinking removes the cached copy, and the original sessions stay on their hosts.</p>
+        </details>
+        <details>
+          <summary>Can I move a Git worktree to a remote server and back?</summary>
+          <p>Yes. Select a branch and choose <strong>Send worktree to SSH host</strong>. Shumi transfers the committed history over SSH and freezes the local branch. When the work is done, choose <strong>Bring back as new local branch</strong> to import the remote commits into a new local branch and worktree. You can then copy the remote agent conversations and continue from a checkpoint.</p>
+        </details>
+        <details>
+          <summary>Can Codex and Claude Code work on the same task?</summary>
+          <p>Yes. Press <kbd>S</kbd> to hand off a session with an editable checkpoint and recent exchanges, or press <kbd>C</kbd> to share a conversation so both agents’ replies appear in one timeline and you choose who answers next.</p>
+        </details>
+        <details>
+          <summary>Which platforms are supported?</summary>
+          <p>Prebuilt releases are available for Linux x86-64 (glibc 2.39 or newer) and Linux ARM64 (glibc 2.34 or newer). Remote hosts are reached with OpenSSH. Install and sign in to the Codex or Claude Code CLI on each host where you want to run it.</p>
+        </details>
+        <details>
+          <summary>How do I install or update Shumi?</summary>
+          <p>Run <code>curl -fsSL https://shumi.run/install.sh | sh</code>. Rerun the installer to check for updates, or run <code>shumi-tui update</code>. Shumi also checks for new releases at most once a day when you launch it.</p>
+        </details>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
       <a class="wordmark" href="#top" aria-label="Shumi home"><span class="wordmark-icon" aria-hidden="true">▦</span> shumi<span class="cursor" aria-hidden="true">_</span></a>
-      <span>Open source · MIT</span>
+      <span>Free download · Linux x86-64 and ARM64</span>
     </div>
   </footer>
 
@@ -224,6 +406,26 @@
       <li><span>Draft the update notice</span><span class="status status-ready">Todo · Claude Code</span></li>
     </ul>
     <p class="dialog-note">When the project is idle and no session needs input, Shumi can start the next queued task.</p>
+  </dialog>
+
+  <dialog id="memory-dialog" aria-labelledby="memory-title">
+    <div class="dialog-header">
+      <h2 id="memory-title">Shared Memory</h2>
+      <form method="dialog"><button class="terminal-button" type="submit" autofocus>Close</button></form>
+    </div>
+    <p class="dialog-description">Sample group <span class="glyph">⧉ a3f2</span> · Local and Build server</p>
+    <ul class="task-preview">
+      <li><span>Fix search tests</span><span class="status status-ready">Local · Codex</span></li>
+      <li><span>Check archive contents</span><span class="status status-working">Build server · Claude Code</span></li>
+    </ul>
+    <dl class="handoff-preview">
+      <dt>Timeline</dt>
+      <dd><strong>Local · Codex</strong> The new regression test covers the empty-project case.</dd>
+      <dd><strong>Build server · Claude Code</strong> I’m checking the executable, license notices, and bundled plugins against the release manifest.</dd>
+      <dt>Checkpoint</dt>
+      <dd>Search tests pass locally. Ship the archive once the manifest check on Build server finishes.</dd>
+    </dl>
+    <p class="dialog-note">In Shumi, prompts sent to either session include this checkpoint and recent messages from the other members, across local and SSH hosts.</p>
   </dialog>
 
   <dialog id="handoff-dialog" aria-labelledby="handoff-title">
@@ -253,6 +455,7 @@
       <div><dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt><dd>Activate a focused control</dd></div>
       <div><dt><kbd>I</kbd></dt><dd>Open the Attention Inbox</dd></div>
       <div><dt><kbd>T</kbd></dt><dd>Preview the sample task queue</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Open the sample shared memory group</dd></div>
       <div><dt><kbd>S</kbd></dt><dd>Preview a handoff for the linked sample</dd></div>
       <div><dt><kbd>?</kbd></dt><dd>Open keyboard shortcuts</dd></div>
       <div><dt><kbd>Esc</kbd></dt><dd>Close the dialog</dd></div>

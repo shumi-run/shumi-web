@@ -96,6 +96,7 @@ def build(output, local_assets):
             (site / directory).mkdir()
         for path in (
             ".nojekyll", "index.html", "styles.css", "demo.js", "install.sh",
+            "robots.txt", "sitemap.xml", "llms.txt",
             "plugins/index.html", "plugins/catalog.js",
         ):
             shutil.copyfile(ROOT / path, site / path)

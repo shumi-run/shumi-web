@@ -9,7 +9,7 @@ const filters = [
 const sessions = [
   {
     id: "search", title: "Fix search tests", provider: "Codex", status: "Ready", tone: "ready",
-    host: "local", project: "web", branch: "main",
+    host: "local", project: "web", branch: "main", memory: "a3f2",
     prompt: "Add a regression test for search when a project has no sessions.",
     reply: "The new regression test covers the empty-project case.",
     linkedReply: {
@@ -31,7 +31,7 @@ const sessions = [
   },
   {
     id: "archive", title: "Check archive contents", provider: "Claude Code", status: "Working", tone: "working",
-    host: "build", project: "release", branch: "main",
+    host: "build", project: "release", branch: "main", memory: "a3f2",
     prompt: "List the files we expect in the release archive.",
     reply: "I’m checking the executable, license notices, and bundled plugins against the release manifest.",
   },
@@ -76,6 +76,11 @@ function sessionRow(session) {
   const meta = element("span", "session-meta");
   meta.append(statusLabel(session), providerLabel(session));
   button.append(element("span", "row-title", session.title), meta);
+  if (session.memory) {
+    const badge = element("span", "glyph-badge", "⧉");
+    badge.title = `Shared memory group ${session.memory}`;
+    meta.append(badge);
+  }
   return button;
 }
 
@@ -182,6 +187,7 @@ wireList(inboxList, id => {
 const shortcuts = new Map([
   ["i", [document.querySelector("#open-inbox"), inbox]],
   ["t", [document.querySelector("#open-tasks"), document.querySelector("#tasks-dialog")]],
+  ["w", [document.querySelector("#open-memory"), document.querySelector("#memory-dialog")]],
   ["s", [openHandoff, document.querySelector("#handoff-dialog")]],
   ["?", [document.querySelector("#open-help"), document.querySelector("#help-dialog")]],
 ]);

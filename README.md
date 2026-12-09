@@ -4,6 +4,10 @@ The static site serves the installer at `https://shumi.run/install.sh`, Shumi TU
 
 Rerun the installer to check for updates. When a recognized Shumi launcher points to a different build, the installer asks whether to switch to the published release. The default keeps the current command, including when there is no terminal. To accept an update in an automated setup, run `curl -fsSL https://shumi.run/install.sh | sh -s -- --yes`.
 
+## Search and agent discovery
+
+The homepage carries a canonical URL, Open Graph and Twitter card tags, and JSON-LD for `SoftwareApplication` and `FAQPage`. Keep the JSON-LD FAQ in step with the visible FAQ. `robots.txt` allows all crawlers and points to `sitemap.xml`. `llms.txt` is a Markdown summary for AI agents and LLM-based search. The share image is `assets/og-image.png` (1200×630).
+
 ## Deploy to GitHub Pages
 
 In the shumi-web repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions**. Set the custom domain to `shumi.run` there. The Pages workflow runs on pushes to `main` and can also be run manually.
@@ -18,6 +22,7 @@ The release scripts and preview use Python 3.11 or later. To preview with archiv
 2. Attach the finalized archives to a tagged release in `shumi-run/shumi-web`.
 3. In shumi-web, run `sh scripts/stage-release.sh /path/to/shumi-tui-VERSION-TARGET.tar.gz RELEASE_TAG` on the exact archive uploaded. This pins the asset and updates the target’s version and SHA-256 pointer under `releases/`. The local archive copy is ignored by Git.
 4. Update the homepage’s supported platforms if a platform or its runtime requirements change. Commit the pointer and manifest together.
+5. Update `softwareVersion` in the homepage JSON-LD and the version in `llms.txt`, describe new features on the homepage, in its FAQ and in `llms.txt`, and refresh `lastmod` in `sitemap.xml`.
 
 The installer selects the archive for the current platform. Each target has its own pointer, so shipping a release for one platform leaves the other platforms on their existing versions until their builds are ready.
 

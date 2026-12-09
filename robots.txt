@@ -1,0 +1,5 @@
+# Shumi welcomes search engines and AI agents.
+User-agent: *
+Allow: /
+
+Sitemap: https://shumi.run/sitemap.xml
