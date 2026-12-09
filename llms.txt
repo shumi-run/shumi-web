@@ -1,6 +1,6 @@
 # Shumi
 
-> Shumi (Shumi TUI, `shumi-tui`) is a free terminal user interface for managing OpenAI Codex CLI and Anthropic Claude Code sessions across your machine and SSH hosts. It links agent sessions with shared memory, moves Git worktrees between local and remote machines, hands work between agents, and runs per-project task queues. Current version: 0.5.0. Prebuilt for Linux x86-64 and ARM64.
+> Shumi (Shumi TUI, `shumi-tui`) is a free terminal user interface for managing OpenAI Codex CLI and Anthropic Claude Code sessions across your machine and SSH hosts. It links agent sessions with shared memory, moves Git worktrees between local and remote machines, hands work between agents, and runs per-project task queues. Current version: 0.6.0. Prebuilt for Linux x86-64 and ARM64 and for macOS on Apple Silicon.
 
 Install or update:
 
@@ -10,7 +10,7 @@ curl -fsSL https://shumi.run/install.sh | sh
 
 Rerun the installer to check for updates. For unattended updates, use `curl -fsSL https://shumi.run/install.sh | sh -s -- --yes`. Inside Shumi, `shumi-tui update` updates right away and `shumi-tui --version` prints the version.
 
-Requirements: Linux x86-64 (glibc 2.39+) or Linux ARM64 (glibc 2.34+). Remote hosts use OpenSSH. Install and sign in to Codex and/or Claude Code on each host where agents should run.
+Requirements: Linux x86-64 (glibc 2.39+), Linux ARM64 (glibc 2.34+), or an Apple Silicon Mac (macOS 13+). Remote hosts use OpenSSH. Install and sign in to Codex and/or Claude Code on each host where agents should run.
 
 ## Key features
 
