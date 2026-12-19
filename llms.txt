@@ -1,6 +1,6 @@
 # Shumi
 
-> Shumi (Shumi TUI, `shumi-tui`) is a free terminal user interface for managing OpenAI Codex CLI and Anthropic Claude Code sessions across your machine and SSH hosts. It links agent sessions with shared memory, moves Git worktrees between local and remote machines, hands work between agents, and runs per-project task queues. Current version: 0.6.0. Prebuilt for Linux x86-64 and ARM64 and for macOS on Apple Silicon.
+> Shumi (Shumi TUI, `shumi-tui`) is a free terminal user interface for managing OpenAI Codex CLI and Anthropic Claude Code sessions across your machine and SSH hosts. It lets you invite collaborators into an agent session through end-to-end encrypted Shumi Sync (Beta), links agent sessions so they share context, moves Git worktrees between local and remote machines, hands work between agents, and runs per-project task queues. Current version: 0.10.3. Prebuilt for Linux x86-64 and ARM64 and for macOS on Apple Silicon.
 
 Install or update:
 
@@ -8,20 +8,24 @@ Install or update:
 curl -fsSL https://shumi.run/install.sh | sh
 ```
 
-Rerun the installer to check for updates. For unattended updates, use `curl -fsSL https://shumi.run/install.sh | sh -s -- --yes`. Inside Shumi, `shumi-tui update` updates right away and `shumi-tui --version` prints the version.
+Shumi checks for new releases at launch (at most once every 10 minutes) and offers to update in place after verifying the SHA-256 digest. Rerunning the installer also checks for updates. For unattended updates, use `curl -fsSL https://shumi.run/install.sh | sh -s -- --yes`. Inside Shumi, `shumi-tui update` updates right away and `shumi-tui --version` prints the version.
 
 Requirements: Linux x86-64 (glibc 2.39+), Linux ARM64 (glibc 2.34+), or an Apple Silicon Mac (macOS 13+). Remote hosts use OpenSSH. Install and sign in to Codex and/or Claude Code on each host where agents should run.
 
 ## Key features
 
-- **Shared memory across agent sessions (local and remote):** Link two or more Codex or Claude Code sessions into a memory group. Members can run on the local machine, the same SSH host, or different SSH hosts. Prompts sent through Shumi carry the group's checkpoint and recent messages from the other members. Press `W` to open Shared Memory: a timeline labeled by host, an editable checkpoint for decisions, next steps and test results, and search by title, agent, directory or ID. Linked sessions show a `⧉` badge, and "Go to Peer" jumps between members. Shumi caches up to 200 recent turns (256 KiB) per member and fetches older history on demand.
-- **Move Git worktrees between local and SSH hosts:** "Send worktree to SSH host" transfers committed branch history over SSH, with no Git hosting service in between. It can create the repository on the server if needed. The local branch is frozen while the remote copy is active. "Bring back as new local branch" imports the remote commits into a new local branch and worktree. "Agent sessions" copies the remote Codex and Claude Code conversations to the local machine so work can continue from a checkpoint. Pending tasks can move with the worktree, and shared memory links survive the round trip.
+- **Session collaboration (Beta, new in 0.10):** Sign in to Shumi Sync with GitHub (device login), generate a shared key under `F5` → Shumi Sync, and choose Session actions → Start collaboration on a session. Send the share ID and key privately. Collaborators import the key and choose Join collaboration on one of their own sessions, or under Collaboration when starting a new session with `n`. Ordinary prompts carry up to 8 KiB of the other participants' recent messages. Share contents are encrypted with the shared key before they reach the server. The owner sets a guest limit (1–100, default 8), requires approval or approves automatically, approves or denies guests, pauses, rotates the key, and can end the collaboration for everyone. Sessions with sharing on show a `☁`. Collaborators get no access to the owner's terminal or checkout.
+- **Shumi Sync (Beta):** Hosted at sync.shumi.run with GitHub sign-in, or self-hosted with [Shumi Server](https://github.com/shumi-run/shumi-server). Besides session collaboration, it keeps private Peer groups in step between your own hubs, encrypted (ChaCha20-Poly1305) with a personal key the server never sees. Local-only operation remains the default. `shumi-tui sync help` lists terminal commands.
+- **Linked Sessions:** Press `C` on a session to link it, `W` to manage groups. Three patterns: **Pair here** (Codex and Claude Code in the same checkout as one conversation), **Peer group** (two or more sessions on any host or provider, local or SSH), and **Fold-in** (merge saved conversations, even from other worktrees or hosts, into one surviving session). Each group has one checkpoint and one timeline. Context is delivered by a `UserPromptSubmit` hook on each member's host, so prompts typed in native Codex and Claude Code windows get it too. Linked sessions show a `⧉` badge, and "Go to Peer" jumps between members.
+- **Move a session:** Session actions → Move to… moves an idle conversation to another directory or host.
+- **Two screens:** Run `shumi-tui attach` in a second terminal to show the conversation and embedded agent windows on another monitor. Press `V` to return to one screen.
+- **Move Git worktrees between local and SSH hosts:** "Send worktree to SSH host" transfers committed branch history over SSH, with no Git hosting service in between. It can create the repository on the server if needed. The local branch is frozen while the remote copy is active. "Bring back as new local branch" imports the remote commits into a new local branch and worktree. "Agent sessions" copies the remote Codex and Claude Code conversations to the local machine so work can continue from a checkpoint. Pending tasks can move with the worktree, and linked sessions stay linked across the round trip.
 - **Agent handoff:** Press `S` to switch a task between Codex and Claude Code in the same working directory with an editable checkpoint and recent exchanges.
-- **Shared conversations:** Press `C` to run Codex and Claude Code in one conversation, with both agents' replies in one timeline and you choosing who answers next.
 - **Attention Inbox:** Press `I` to review input requests, failures and unread results across hosts.
 - **Task queues:** Press `T` for per-project queues that run when the project is idle, at a scheduled time, or when quota allows. Tasks can run on a Shumi worker on an SSH host and keep going while your PC is off.
 - **Claude Code background sessions:** Embedded Claude Code windows start as `claude --bg` background sessions.
 - **Git worktree tools:** Create branches and worktrees, start an agent-driven merge, review merges, and clean up branches.
+- **Usage data:** Release builds send anonymous usage events (random install ID, version, platform, engagement time; never host names, paths, project names, prompts or session content). Turn off in `F5` → Telemetry or with `SHUMI_NO_TELEMETRY=1` / `DO_NOT_TRACK=1`.
 - **Plugins:** Git Tree, Today's Focus and others, installed from the in-app catalog (`F5` → Plugins).
 
 ## Pages
