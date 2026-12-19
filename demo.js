@@ -19,7 +19,7 @@ const sessions = [
   },
   {
     id: "review", title: "Review release", provider: "Codex", status: "Needs input", tone: "input",
-    host: "build", project: "release", branch: "release-notes",
+    host: "build", project: "release", branch: "release-notes", cloud: true,
     prompt: "Check the release notes against the changes in the archive.",
     reply: "The archive matches the notes. Should the installation section include a separate example for macOS?",
   },
@@ -78,8 +78,15 @@ function sessionRow(session) {
   button.append(element("span", "row-title", session.title), meta);
   if (session.memory) {
     const badge = element("span", "glyph-badge", "⧉");
-    badge.title = `Shared memory group ${session.memory}`;
+    badge.title = `Linked session group ${session.memory}`;
     meta.append(badge);
+  }
+  if (session.cloud) {
+    const cloud = element("span", "cloud-icon");
+    cloud.setAttribute("role", "img");
+    cloud.setAttribute("aria-label", "Collaboration on (Beta)");
+    cloud.title = "Collaboration on (Beta)";
+    meta.append(cloud);
   }
   return button;
 }
@@ -188,6 +195,7 @@ const shortcuts = new Map([
   ["i", [document.querySelector("#open-inbox"), inbox]],
   ["t", [document.querySelector("#open-tasks"), document.querySelector("#tasks-dialog")]],
   ["w", [document.querySelector("#open-memory"), document.querySelector("#memory-dialog")]],
+  ["l", [document.querySelector("#open-collab"), document.querySelector("#collab-dialog")]],
   ["s", [openHandoff, document.querySelector("#handoff-dialog")]],
   ["?", [document.querySelector("#open-help"), document.querySelector("#help-dialog")]],
 ]);

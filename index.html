@@ -10,7 +10,7 @@
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#131612">
-  <meta name="description" content="Shumi is a terminal workspace (TUI) for Codex and Claude Code. Link agent sessions with shared memory across local and SSH hosts, send Git worktrees between machines, hand work between agents, and queue tasks.">
+  <meta name="description" content="Shumi is a terminal workspace (TUI) for Codex and Claude Code. Collaborate on agent sessions with end-to-end encrypted Shumi Sync (Beta), link sessions across local and SSH hosts, send Git worktrees between machines, hand work between agents, and queue tasks.">
   <title>Shumi: Terminal Workspace for Codex and Claude Code with Shared Memory</title>
   <link rel="canonical" href="https://shumi.run/">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -18,14 +18,14 @@
   <meta property="og:site_name" content="Shumi">
   <meta property="og:url" content="https://shumi.run/">
   <meta property="og:title" content="Shumi: one terminal for Codex and Claude Code">
-  <meta property="og:description" content="Link Codex and Claude Code sessions with shared memory across local and SSH hosts, send Git worktrees between machines, and queue agent tasks from one terminal UI.">
+  <meta property="og:description" content="Collaborate on Codex and Claude Code sessions with encrypted Shumi Sync (Beta), link sessions across local and SSH hosts, send Git worktrees between machines, and queue agent tasks from one terminal UI.">
   <meta property="og:image" content="https://shumi.run/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Shumi: one terminal for Codex and Claude Code, with shared memory, worktree handoff, agent handoff and task queues">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Shumi: one terminal for Codex and Claude Code">
-  <meta name="twitter:description" content="Shared memory across agent sessions, local and SSH. Move Git worktrees between hosts. Hand work between agents and queue tasks.">
+  <meta name="twitter:description" content="Collaborate on agent sessions with encrypted Shumi Sync (Beta). Link sessions across local and SSH hosts, move Git worktrees, hand work between agents and queue tasks.">
   <meta name="twitter:image" content="https://shumi.run/assets/og-image.png">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="alternate" type="text/markdown" href="https://shumi.run/llms.txt" title="Shumi summary for LLMs and AI agents">
@@ -50,14 +50,18 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Terminal user interface for AI coding agents",
         "operatingSystem": "Linux (x86-64, ARM64), macOS 13+ (Apple Silicon)",
-        "softwareVersion": "0.6.0",
+        "softwareVersion": "0.10.2",
         "installUrl": "https://shumi.run/install.sh",
         "downloadUrl": "https://shumi.run/install.sh",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "description": "Shumi is a Rust terminal dashboard for OpenAI Codex and Anthropic Claude Code sessions. It links two or more agent sessions with shared conversation memory across local and SSH hosts, sends Git worktrees to SSH hosts and brings them back as local branches, hands work between agents with editable checkpoints, and runs per-project task queues locally or on a remote worker.",
+        "description": "Shumi is a Rust terminal dashboard for OpenAI Codex and Anthropic Claude Code sessions. It lets you invite collaborators into a session through end-to-end encrypted Shumi Sync (Beta), links agent sessions with shared conversation context across local and SSH hosts and across your own hubs, sends Git worktrees to SSH hosts and brings them back as local branches, hands work between agents with editable checkpoints, and runs per-project task queues locally or on a remote worker.",
         "featureList": [
-          "Shared memory linking two or more Codex and Claude Code sessions on local and SSH hosts",
-          "Shared memory timeline, editable checkpoint and search",
+          "Session collaboration (Beta): invite others into a session with a share ID and an encrypted shared key, with guest limits and owner approval",
+          "Shumi Sync (Beta): hosted with GitHub sign-in or self-hosted, end-to-end encrypted sync of private Peer groups between your hubs",
+          "Linked Sessions: Pair here, Peer group and Fold-in groups of Codex and Claude Code sessions on local and SSH hosts",
+          "Shared timeline, editable checkpoint and context delivered by a prompt hook, including in native agent windows",
+          "Fold saved conversations into one session, or move a session to another directory or host",
+          "Two-screen mode with shumi-tui attach",
           "Send a Git worktree to an SSH host and bring it back as a new local branch",
           "Copy saved agent sessions back from an SSH host",
           "Agent handoff between Codex and Claude Code with an editable checkpoint",
@@ -83,10 +87,18 @@
           },
           {
             "@type": "Question",
-            "name": "How does shared memory between agent sessions work?",
+            "name": "How does session collaboration work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Link two or more saved Codex or Claude Code sessions into a group. They can run on your machine, on the same SSH host, or on different hosts. When you prompt a member through Shumi, the prompt includes the group’s checkpoint and recent messages from the other members. Shumi keeps up to 200 recent turns per member in its local state directory and fetches older history on demand. Unlinking removes the cached copy, and the original sessions stay on their hosts."
+              "text": "Session collaboration is in beta. Sign in to Shumi Sync with GitHub, generate a shared key, and choose Start collaboration on a session. Send the share ID and key privately. A collaborator imports the key and chooses Join collaboration on one of their own sessions, or when starting a new one. Each side’s recent messages are added to the other’s prompts, up to 8 KiB. Messages are encrypted with the shared key before they leave your machine. The owner sets a guest limit, approves or denies guests, can rotate the key, and can end the collaboration for everyone. Collaborators get no access to your terminal or checkout."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Linked Sessions share context between agents?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A linked group shares one checkpoint and one timeline between its members. Pair here puts Codex and Claude Code in the same checkout as one conversation. A Peer group links two or more sessions on any host or provider. Fold-in merges saved conversations into one surviving session. Context reaches each member through a UserPromptSubmit hook on its host, so prompts typed in native Codex and Claude Code windows get it too. Shumi Sync can also keep private Peer groups in step between your own hubs, hosted or self-hosted, encrypted with your personal key."
             }
           },
           {
@@ -115,10 +127,18 @@
           },
           {
             "@type": "Question",
+            "name": "Does Shumi collect usage data?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Release builds send anonymous usage events: a random install ID, the Shumi version, platform and engagement time. They never include host names, paths, project names, prompts or session content. Turn it off in F5 → Telemetry, or set SHUMI_NO_TELEMETRY=1 or DO_NOT_TRACK=1."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How do I install or update Shumi?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Run curl -fsSL https://shumi.run/install.sh | sh. Rerun the installer to check for updates, or run shumi-tui update. Shumi also checks for new releases at most once a day when you launch it."
+              "text": "Run curl -fsSL https://shumi.run/install.sh | sh. Shumi checks for new releases when you launch it, at most once every 10 minutes, and offers to update in place after verifying the download’s SHA-256 digest. You can also run shumi-tui update or rerun the installer."
             }
           }
         ]
@@ -149,7 +169,8 @@
       <div class="hero-copy">
         <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Terminal workspace for AI coding agents</p>
         <h1 id="hero-title">Your agent work<br>in <em>one terminal.</em></h1>
-        <p class="intro">Manage Codex and Claude Code across local and SSH projects. Link agent sessions with shared memory, move Git worktrees between machines, hand off work between agents, and queue tasks for when a project is idle.</p>
+        <p class="intro">Manage Codex and Claude Code across local and SSH projects. Invite teammates into an agent session, link sessions so they share context, move Git worktrees between machines, hand off work between agents, and queue tasks for when a project is idle.</p>
+        <p class="hero-news"><span class="beta-tag">Beta</span> <a href="#collaboration">Session collaboration and Shumi Sync are here</a></p>
         <div class="hero-actions">
           <a class="button button-primary" href="#install">Install Shumi</a>
           <a class="button button-secondary" href="#demo">Try the demo</a>
@@ -210,7 +231,8 @@
         <div class="terminal-actions" id="demo-actions" hidden>
           <button class="terminal-button" type="button" id="open-inbox"><kbd>I</kbd> Inbox</button>
           <button class="terminal-button" type="button" id="open-tasks"><kbd>T</kbd> Tasks</button>
-          <button class="terminal-button" type="button" id="open-memory"><kbd>W</kbd> Memory</button>
+          <button class="terminal-button" type="button" id="open-memory"><kbd>W</kbd> Linked</button>
+          <button class="terminal-button" type="button" id="open-collab"><kbd>L</kbd> Collaborate</button>
           <button class="terminal-button" type="button" id="open-help"><kbd>?</kbd> Help</button>
         </div>
       </header>
@@ -228,7 +250,7 @@
           <h3 id="sessions-heading">Sessions <span id="session-count"></span></h3>
           <div id="session-list">
             <p class="placeholder-row">Fix search tests <span class="status status-ready">Ready · Linked</span> <span class="glyph-badge">⧉</span></p>
-            <p class="placeholder-row">Review release <span class="status status-input">Needs input</span></p>
+            <p class="placeholder-row">Review release <span class="status status-input">Needs input</span> <span class="cloud-icon" role="img" aria-label="cloud"></span></p>
             <p class="placeholder-row">Update install docs <span class="status status-unread">Unread</span></p>
             <p class="placeholder-row">Check archive contents <span class="status status-working">Working</span> <span class="glyph-badge">⧉</span></p>
           </div>
@@ -263,15 +285,36 @@
         <a class="button button-secondary" href="#demo">Explore the demo</a>
       </header>
       <div class="workflow-features">
-        <article class="workflow-feature" id="shared-memory">
+        <article class="workflow-feature" id="collaboration">
           <div class="workflow-copy">
-            <p class="feature-tag">New in 0.5</p>
-            <h3>Shared memory across agent sessions, local and remote</h3>
-            <p>Link two or more Codex and Claude Code sessions into one memory group, whether they run on your machine, on the same SSH host, or on different hosts. Each prompt sent through Shumi carries the group’s checkpoint and recent messages from the other members.</p>
-            <p>Press <kbd>W</kbd> to open Shared Memory. Read every member’s messages in one timeline labeled by host, record decisions and next steps in a shared checkpoint, and search sessions by title, agent, directory or ID. Linked sessions show a <span class="glyph">⧉</span> badge, and <strong>Go to Peer</strong> jumps between members.</p>
+            <p class="feature-tag">New in 0.10 <span class="beta-tag">Beta</span></p>
+            <h3>Collaborate on an agent session with your team</h3>
+            <p>Invite people into a session. Sign in to Shumi Sync with GitHub, choose <strong>Start collaboration</strong> on a session, and send the share ID and a shared key privately. Collaborators join from one of their own sessions, or when they start a new one with <kbd>n</kbd>. Each side’s recent messages are added to the other’s prompts, so everyone’s agents work from the same conversation.</p>
+            <p>Messages are encrypted with the shared key before they leave your machine. As the owner you set a guest limit, approve or deny each guest, pause, rotate the key, or end the collaboration for everyone. Sessions with sharing on show a <span class="cloud-icon" role="img" aria-label="cloud"></span>. Collaborators never get access to your terminal or checkout.</p>
           </div>
           <figure class="workflow-preview">
-            <figcaption>Sample memory group <kbd>W</kbd></figcaption>
+            <figcaption>Sample collaboration <span><kbd>e</kbd> <kbd>l</kbd></span></figcaption>
+            <dl class="workflow-preview-data">
+              <div><dt>Session</dt><dd class="workflow-codex">Review release <span class="cloud-icon" role="img" aria-label="cloud"></span></dd></div>
+              <div><dt>Key</dt><dd class="workflow-claude">release-team <small>Require approval</small></dd></div>
+            </dl>
+            <ul class="workflow-preview-list">
+              <li><span>alex <small>Owner · Local</small></span><span class="status status-ready">You</span></li>
+              <li><span>sam <small>Guest · Claude Code</small></span><span class="status status-working">Online</span></li>
+              <li><span>rio <small>Guest · Codex</small></span><span class="status status-input">Pending</span></li>
+            </ul>
+            <p class="workflow-checkpoint"><span>Guests</span> 2 of 8 · <kbd>a</kbd> approve · <kbd>d</kbd> deny</p>
+          </figure>
+        </article>
+        <article class="workflow-feature" id="shared-memory">
+          <div class="workflow-copy">
+            <p class="feature-tag">Linked Sessions</p>
+            <h3>Link sessions so they share context, local and remote</h3>
+            <p>Press <kbd>C</kbd> on a session to link it. <strong>Pair here</strong> puts Codex and Claude Code in one conversation in the same checkout. A <strong>Peer group</strong> links two or more sessions on any host or provider. <strong>Fold-in</strong> merges saved conversations, even from other worktrees or hosts, into the session you keep.</p>
+            <p>Every group shares one checkpoint and one timeline. A prompt hook delivers the context on each member’s host, so prompts typed in native Codex and Claude Code windows get it too. Press <kbd>W</kbd> to manage groups. With Shumi Sync <span class="beta-tag">Beta</span>, private Peer groups stay in step between your own hubs, through the hosted service or your own server, encrypted with a key only you hold.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample Peer group <kbd>W</kbd></figcaption>
             <ul class="workflow-preview-list">
               <li><span>Fix search tests <small>Local · Codex</small></span><span class="glyph-badge">⧉ a3f2</span></li>
               <li><span>Benchmark index <small>Build server · Claude Code</small></span><span class="glyph-badge">⧉ a3f2</span></li>
@@ -285,7 +328,7 @@
             <p class="feature-tag">Local ⇄ SSH</p>
             <h3>Move a worktree to a remote host and bring it back</h3>
             <p>Send a local Git worktree to an SSH host for a long run. Shumi transfers the committed branch history over SSH, with no Git hosting service in between, and creates the repository on the server if it has no clone. The local branch is frozen until the work comes back.</p>
-            <p>When the remote work is done, bring the branch back as a new local branch and copy its Codex and Claude Code conversations to your machine, then continue from a checkpoint. Pending tasks can move with it, and shared memory stays linked across the trip.</p>
+            <p>When the remote work is done, bring the branch back as a new local branch and copy its Codex and Claude Code conversations to your machine, then continue from a checkpoint. Pending tasks can move with it, and linked sessions stay linked across the trip. To move just a conversation, choose <strong>Move to…</strong> on an idle session and pick another directory or host.</p>
           </div>
           <figure class="workflow-preview">
             <figcaption>Sample worktree handoff <kbd>e</kbd></figcaption>
@@ -342,6 +385,19 @@
             </ul>
           </figure>
         </article>
+        <article class="workflow-feature" id="two-screens">
+          <div class="workflow-copy">
+            <h3>Spread out over two screens</h3>
+            <p>Run <code>shumi-tui attach</code> in a second terminal to show the conversation and embedded agent windows on another monitor, while hosts, projects and sessions stay on the first. Both are views of the same hub, so nothing needs syncing. Press <kbd>V</kbd> to bring everything back to one screen.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample two-screen layout</figcaption>
+            <dl class="workflow-preview-data">
+              <div><dt>Screen 1</dt><dd class="workflow-codex">Hosts / Projects · Sessions</dd></div>
+              <div><dt>Screen 2</dt><dd class="workflow-claude">Conversation · agent windows</dd></div>
+            </dl>
+          </figure>
+        </article>
       </div>
     </section>
 
@@ -359,8 +415,12 @@
           <p>Shumi is a terminal user interface (TUI) for working with the OpenAI Codex CLI and Anthropic Claude Code. It lists sessions from your machine and SSH hosts in one place, shows which need attention, and lets you resume, prompt, hand off, and queue work. It is free to download.</p>
         </details>
         <details>
-          <summary>How does shared memory between agent sessions work?</summary>
-          <p>Link two or more saved Codex or Claude Code sessions into a group. They can run on your machine, on the same SSH host, or on different hosts. When you prompt a member through Shumi, the prompt includes the group’s checkpoint and recent messages from the other members. Shumi keeps up to 200 recent turns per member in its local state directory and fetches older history on demand. Unlinking removes the cached copy, and the original sessions stay on their hosts.</p>
+          <summary>How does session collaboration work?</summary>
+          <p>Session collaboration is in beta. Sign in to Shumi Sync with GitHub, generate a shared key, and choose <strong>Start collaboration</strong> on a session. Send the share ID and key privately. A collaborator imports the key and chooses <strong>Join collaboration</strong> on one of their own sessions, or when starting a new one. Each side’s recent messages are added to the other’s prompts, up to 8 KiB. Messages are encrypted with the shared key before they leave your machine. The owner sets a guest limit, approves or denies guests, can rotate the key, and can end the collaboration for everyone. Collaborators get no access to your terminal or checkout.</p>
+        </details>
+        <details>
+          <summary>How do Linked Sessions share context between agents?</summary>
+          <p>A linked group shares one checkpoint and one timeline between its members. <strong>Pair here</strong> puts Codex and Claude Code in the same checkout as one conversation. A <strong>Peer group</strong> links two or more sessions on any host or provider. <strong>Fold-in</strong> merges saved conversations into one surviving session. Context reaches each member through a <code>UserPromptSubmit</code> hook on its host, so prompts typed in native Codex and Claude Code windows get it too. Shumi Sync can also keep private Peer groups in step between your own hubs, hosted or self-hosted, encrypted with your personal key.</p>
         </details>
         <details>
           <summary>Can I move a Git worktree to a remote server and back?</summary>
@@ -375,8 +435,12 @@
           <p>Prebuilt releases are available for Linux x86-64 (glibc 2.39 or newer), Linux ARM64 (glibc 2.34 or newer), and Apple Silicon Macs (macOS 13 or newer). Remote hosts are reached with OpenSSH. Install and sign in to the Codex or Claude Code CLI on each host where you want to run it.</p>
         </details>
         <details>
+          <summary>Does Shumi collect usage data?</summary>
+          <p>Release builds send anonymous usage events: a random install ID, the Shumi version, platform and engagement time. They never include host names, paths, project names, prompts or session content. Turn it off in <strong>F5 → Telemetry</strong>, or set <code>SHUMI_NO_TELEMETRY=1</code> or <code>DO_NOT_TRACK=1</code>.</p>
+        </details>
+        <details>
           <summary>How do I install or update Shumi?</summary>
-          <p>Run <code>curl -fsSL https://shumi.run/install.sh | sh</code>. Rerun the installer to check for updates, or run <code>shumi-tui update</code>. Shumi also checks for new releases at most once a day when you launch it.</p>
+          <p>Run <code>curl -fsSL https://shumi.run/install.sh | sh</code>. Shumi checks for new releases when you launch it, at most once every 10 minutes, and offers to update in place after verifying the download’s SHA-256 digest. You can also run <code>shumi-tui update</code> or rerun the installer.</p>
         </details>
       </div>
     </section>
@@ -414,10 +478,10 @@
 
   <dialog id="memory-dialog" aria-labelledby="memory-title">
     <div class="dialog-header">
-      <h2 id="memory-title">Shared Memory</h2>
+      <h2 id="memory-title">Linked Sessions</h2>
       <form method="dialog"><button class="terminal-button" type="submit" autofocus>Close</button></form>
     </div>
-    <p class="dialog-description">Sample group <span class="glyph">⧉ a3f2</span> · Local and Build server</p>
+    <p class="dialog-description">Sample Peer group <span class="glyph">⧉ a3f2</span> · Local and Build server</p>
     <ul class="task-preview">
       <li><span>Fix search tests</span><span class="status status-ready">Local · Codex</span></li>
       <li><span>Check archive contents</span><span class="status status-working">Build server · Claude Code</span></li>
@@ -430,6 +494,25 @@
       <dd>Search tests pass locally. Ship the archive once the manifest check on Build server finishes.</dd>
     </dl>
     <p class="dialog-note">In Shumi, prompts sent to either session include this checkpoint and recent messages from the other members, across local and SSH hosts.</p>
+  </dialog>
+
+  <dialog id="collab-dialog" aria-labelledby="collab-title">
+    <div class="dialog-header">
+      <h2 id="collab-title">Manage collaboration <span class="beta-tag">Beta</span></h2>
+      <form method="dialog"><button class="terminal-button" type="submit" autofocus>Close</button></form>
+    </div>
+    <p class="dialog-description">Sample share <span class="cloud-icon" role="img" aria-label="cloud"></span> · Review release · key release-team</p>
+    <ul class="task-preview">
+      <li><span>sam · Claude Code</span><span class="status status-working">Online · approved</span></li>
+      <li><span>rio · Codex</span><span class="status status-input">Pending approval</span></li>
+    </ul>
+    <dl class="handoff-preview">
+      <dt>Access</dt>
+      <dd>2 of 8 guests · Require approval</dd>
+      <dt>Shared context</dt>
+      <dd><strong>sam · Claude Code</strong> The macOS example belongs under its own heading. I drafted it in the notes.</dd>
+    </dl>
+    <p class="dialog-note">In Shumi, each prompt you send carries up to 8 KiB of the other participants’ recent messages, encrypted with the shared key before it reaches the server.</p>
   </dialog>
 
   <dialog id="handoff-dialog" aria-labelledby="handoff-title">
@@ -459,7 +542,8 @@
       <div><dt><kbd>Enter</kbd> / <kbd>Space</kbd></dt><dd>Activate a focused control</dd></div>
       <div><dt><kbd>I</kbd></dt><dd>Open the Attention Inbox</dd></div>
       <div><dt><kbd>T</kbd></dt><dd>Preview the sample task queue</dd></div>
-      <div><dt><kbd>W</kbd></dt><dd>Open the sample shared memory group</dd></div>
+      <div><dt><kbd>W</kbd></dt><dd>Open the sample linked session group</dd></div>
+      <div><dt><kbd>L</kbd></dt><dd>Open the sample collaboration</dd></div>
       <div><dt><kbd>S</kbd></dt><dd>Preview a handoff for the linked sample</dd></div>
       <div><dt><kbd>?</kbd></dt><dd>Open keyboard shortcuts</dd></div>
       <div><dt><kbd>Esc</kbd></dt><dd>Close the dialog</dd></div>
