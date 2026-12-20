@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 32" role="img" aria-label="Shumi">
+  <g fill="#d7f990">
+    <path d="M8 0H22V7H11L7 11V12.75H25L32 19.75V24L24 32H10V25H21L25 21V19.25H7L0 12.25V8Z"/>
+    <path d="M25 0H32V7H25Z M0 25H7V32H0Z"/>
+    <path d="M149 24H165V28H149Z"/>
+  </g>
+  <g fill="none" stroke="#edf0e4" stroke-width="4.5">
+    <path d="M57 15.75C55 11 45.5 11.5 45.5 15.7C45.5 20.3 57 17.2 57 22.35C57 27 46.5 27.5 44.75 22.5"/>
+    <path d="M65 4V28 M65 19C65 11 78 9.5 78 18V28"/>
+    <path d="M87 10V20C87 29 100 27 100 19 M100 10V28"/>
+    <path d="M109 10V28 M109 18C109 11 120 10 120 18V28 M120 18C120 11 131 10 131 18V28"/>
+    <path d="M141 10V28 M141 3V7"/>
+  </g>
+</svg>

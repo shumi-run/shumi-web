@@ -95,25 +95,11 @@ code, kbd { font-family: var(--mono); }
   gap: 1rem;
   min-height: 4.5rem;
 }
-.wordmark {
-  display: inline-flex;
-  align-items: center;
-  color: var(--text);
-  font: 600 1.2rem/1 var(--mono);
-  text-decoration: none;
-}
-.wordmark-icon {
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
+.wordmark { display: inline-flex; }
+.wordmark img {
+  width: auto;
   height: 1.75rem;
-  margin-right: .65rem;
-  border: 1px solid #436758;
-  background: #172a23;
-  color: var(--mint);
-  font-size: 1.15rem;
 }
-.cursor { color: var(--mint); }
 nav {
   display: flex;
   gap: clamp(.9rem, 3.15vw, 2.5rem);
@@ -171,7 +157,6 @@ h1 em { color: var(--mint); font-style: normal; }
 .button-secondary { border-color: #53665f; color: var(--text); }
 .button-secondary:hover { background: var(--bar); border-color: var(--mint); }
 .home .button-primary:hover { background: #e8ffb7; }
-.home .wordmark-icon { border-color: #52623e; background: #2a3320; }
 .handoff-card {
   border: 1px solid #586547;
   border-top: 2px solid var(--mint);
