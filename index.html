@@ -50,18 +50,19 @@
         "applicationCategory": "DeveloperApplication",
         "applicationSubCategory": "Terminal user interface for AI coding agents",
         "operatingSystem": "Linux (x86-64, ARM64), macOS 13+ (Apple Silicon)",
-        "softwareVersion": "0.10.3",
+        "softwareVersion": "0.11.1",
         "installUrl": "https://shumi.run/install.sh",
         "downloadUrl": "https://shumi.run/install.sh",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
         "description": "Shumi is a Rust terminal dashboard for OpenAI Codex and Anthropic Claude Code sessions. It lets you invite collaborators into a session through end-to-end encrypted Shumi Sync (Beta), links agent sessions with shared conversation context across local and SSH hosts and across your own hubs, sends Git worktrees to SSH hosts and brings them back as local branches, hands work between agents with editable checkpoints, and runs per-project task queues locally or on a remote worker.",
         "featureList": [
-          "Session collaboration (Beta): invite others into a session with a share ID and an encrypted shared key, with guest limits and owner approval",
+          "Session collaboration (Beta): invite others into a session with a share ID and an encrypted shared key; collaborators’ messages arrive live and reach native agent windows; guest limits and owner approval",
           "Shumi Sync (Beta): hosted with GitHub sign-in or self-hosted, end-to-end encrypted sync of private Peer groups between your hubs",
           "Linked Sessions: Pair here, Peer group and Fold-in groups of Codex and Claude Code sessions on local and SSH hosts",
           "Shared timeline, editable checkpoint and context delivered by a prompt hook, including in native agent windows",
           "Fold saved conversations into one session, or move a session to another directory or host",
           "Two-screen mode with shumi-tui attach",
+          "Community world map of people online (F4)",
           "Send a Git worktree to an SSH host and bring it back as a new local branch",
           "Copy saved agent sessions back from an SSH host",
           "Agent handoff between Codex and Claude Code with an editable checkpoint",
@@ -90,7 +91,7 @@
             "name": "How does session collaboration work?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Session collaboration is in beta. Sign in to Shumi Sync with GitHub, generate a shared key, and choose Start collaboration on a session. Send the share ID and key privately. A collaborator imports the key and chooses Join collaboration on one of their own sessions, or when starting a new one. Each side’s recent messages are added to the other’s prompts, up to 8 KiB. Messages are encrypted with the shared key before they leave your machine. The owner sets a guest limit, approves or denies guests, can rotate the key, and can end the collaboration for everyone. Collaborators get no access to your terminal or checkout."
+              "text": "Session collaboration is in beta. Sign in to Shumi Sync with GitHub, generate a shared key, and choose Start collaboration on a session. Send the share ID and key privately. A collaborator imports the key and chooses Join collaboration on one of their own sessions, or when starting a new one. Collaborators’ messages arrive live, usually within a second, and are added to your prompts, up to 8 KiB, including prompts typed in native Codex and Claude Code windows. Messages are encrypted with the shared key before they leave your machine. The owner sets a guest limit, approves or denies guests, can rotate the key, and can end the collaboration for everyone. Collaborators get no access to your terminal or checkout. Every collaborator needs Shumi 0.11 or newer."
             }
           },
           {
@@ -130,7 +131,7 @@
             "name": "Does Shumi collect usage data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Release builds send anonymous usage events: a random install ID, the Shumi version, platform and engagement time. They never include host names, paths, project names, prompts or session content. Turn it off in F5 → Telemetry, or set SHUMI_NO_TELEMETRY=1 or DO_NOT_TRACK=1."
+              "text": "Release builds send anonymous usage events: a random install ID, the Shumi version, operating system, CPU architecture, engagement time and, when known, the country. The country is estimated from your IP address by Shumi’s Cloudflare Worker, which receives no install ID. Shumi never collects your city, region or precise location, and never sends host names, paths, project names, prompts or session content. Press F4 to see the community world map of people online. Turning sharing off stops these requests. Turn it off in F5 → Telemetry, or set SHUMI_NO_TELEMETRY=1 or DO_NOT_TRACK=1."
             }
           },
           {
@@ -287,10 +288,10 @@
       <div class="workflow-features">
         <article class="workflow-feature" id="collaboration">
           <div class="workflow-copy">
-            <p class="feature-tag">New in 0.10 <span class="beta-tag">Beta</span></p>
+            <p class="feature-tag">Live in 0.11 <span class="beta-tag">Beta</span></p>
             <h3>Collaborate on an agent session with your team</h3>
-            <p>Invite people into a session. Sign in to Shumi Sync with GitHub, choose <strong>Start collaboration</strong> on a session, and send the share ID and a shared key privately. Collaborators join from one of their own sessions, or when they start a new one with <kbd>n</kbd>. Each side’s recent messages are added to the other’s prompts, so everyone’s agents work from the same conversation.</p>
-            <p>Messages are encrypted with the shared key before they leave your machine. As the owner you set a guest limit, approve or deny each guest, pause, rotate the key, or end the collaboration for everyone. Sessions with sharing on show a <span class="cloud-icon" role="img" aria-label="cloud"></span>. Collaborators never get access to your terminal or checkout.</p>
+            <p>Invite people into a session. Sign in to Shumi Sync with GitHub, choose <strong>Start collaboration</strong> on a session, and send the share ID and a shared key privately. Collaborators join from one of their own sessions, or when they start a new one with <kbd>n</kbd>. Collaborators’ messages arrive live, usually within a second, and are added to each prompt, including prompts typed in native Codex and Claude Code windows, so everyone’s agents work from the same conversation.</p>
+            <p>Messages are encrypted with the shared key before they leave your machine. As the owner you set a guest limit, approve or deny each guest, pause, rotate the key, or end the collaboration for everyone. Shared sessions, and the project branches they belong to, show a <span class="cloud-icon" role="img" aria-label="cloud"></span>. Collaborators never get access to your terminal or checkout.</p>
           </div>
           <figure class="workflow-preview">
             <figcaption>Sample collaboration <span><kbd>e</kbd> <kbd>l</kbd></span></figcaption>
@@ -416,7 +417,7 @@
         </details>
         <details>
           <summary>How does session collaboration work?</summary>
-          <p>Session collaboration is in beta. Sign in to Shumi Sync with GitHub, generate a shared key, and choose <strong>Start collaboration</strong> on a session. Send the share ID and key privately. A collaborator imports the key and chooses <strong>Join collaboration</strong> on one of their own sessions, or when starting a new one. Each side’s recent messages are added to the other’s prompts, up to 8 KiB. Messages are encrypted with the shared key before they leave your machine. The owner sets a guest limit, approves or denies guests, can rotate the key, and can end the collaboration for everyone. Collaborators get no access to your terminal or checkout.</p>
+          <p>Session collaboration is in beta. Sign in to Shumi Sync with GitHub, generate a shared key, and choose <strong>Start collaboration</strong> on a session. Send the share ID and key privately. A collaborator imports the key and chooses <strong>Join collaboration</strong> on one of their own sessions, or when starting a new one. Collaborators’ messages arrive live, usually within a second, and are added to your prompts, up to 8 KiB, including prompts typed in native Codex and Claude Code windows. Messages are encrypted with the shared key before they leave your machine. The owner sets a guest limit, approves or denies guests, can rotate the key, and can end the collaboration for everyone. Collaborators get no access to your terminal or checkout. Every collaborator needs Shumi 0.11 or newer.</p>
         </details>
         <details>
           <summary>How do Linked Sessions share context between agents?</summary>
@@ -436,7 +437,7 @@
         </details>
         <details>
           <summary>Does Shumi collect usage data?</summary>
-          <p>Release builds send anonymous usage events: a random install ID, the Shumi version, platform and engagement time. They never include host names, paths, project names, prompts or session content. Turn it off in <strong>F5 → Telemetry</strong>, or set <code>SHUMI_NO_TELEMETRY=1</code> or <code>DO_NOT_TRACK=1</code>.</p>
+          <p>Release builds send anonymous usage events: a random install ID, the Shumi version, operating system, CPU architecture, engagement time and, when known, the country. The country is estimated from your IP address by Shumi’s Cloudflare Worker, which receives no install ID. Shumi never collects your city, region or precise location, and never sends host names, paths, project names, prompts or session content. Press <kbd>F4</kbd> to see the community world map of people online. Turning sharing off stops these requests. Turn it off in <strong>F5 → Telemetry</strong>, or set <code>SHUMI_NO_TELEMETRY=1</code> or <code>DO_NOT_TRACK=1</code>.</p>
         </details>
         <details>
           <summary>How do I install or update Shumi?</summary>
@@ -512,7 +513,7 @@
       <dt>Shared context</dt>
       <dd><strong>sam · Claude Code</strong> The macOS example belongs under its own heading. I drafted it in the notes.</dd>
     </dl>
-    <p class="dialog-note">In Shumi, each prompt you send carries up to 8 KiB of the other participants’ recent messages, encrypted with the shared key before it reaches the server.</p>
+    <p class="dialog-note">In Shumi, collaborators’ messages arrive live, and each prompt you send carries up to 8 KiB of them, encrypted with the shared key before it reaches the server.</p>
   </dialog>
 
   <dialog id="handoff-dialog" aria-labelledby="handoff-title">
