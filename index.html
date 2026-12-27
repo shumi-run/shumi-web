@@ -62,6 +62,9 @@
           "Shared timeline, editable checkpoint and context delivered by a prompt hook, including in native agent windows",
           "Fold saved conversations into one session, or move a session to another directory or host",
           "Two-screen mode with shumi-tui attach",
+          "Continue Codex and Claude Code sessions and queued tasks after a usage limit resets",
+          "Global chat with public requests, asks to join, task progress and Shumi Points (F2)",
+          "Encrypted session chat and a map of who is online in a shared session",
           "Community world map of people online (F4)",
           "Send a Git worktree to an SSH host and bring it back as a new local branch",
           "Copy saved agent sessions back from an SSH host",
@@ -120,6 +123,22 @@
           },
           {
             "@type": "Question",
+            "name": "Can Shumi continue work after a usage limit?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Select a session, press e then b, and turn on Continue after limit. After the 5-hour or weekly limit resets, Shumi sends the agent one message asking it to continue. The setting is off by default. Shumi must be open and the computer awake, or it catches up later. Shumi never answers approvals for you. Queued tasks that a limit stops continue after the reset without this setting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What are Shumi Points?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Shumi Points pay for messages and replies in global chat, at 1 point each. You earn them for the tokens Codex and Claude Code use, once you turn on earning in F5 → Shumi Points. Points have no cash value and can’t be transferred. If you post a request, you can mark someone’s reply as helpful, which returns the point it cost them."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "Which platforms are supported?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -171,7 +190,7 @@
         <p class="eyebrow"><span aria-hidden="true">&gt;_</span> Terminal workspace for AI coding agents</p>
         <h1 id="hero-title">Your agent work<br>in <em>one terminal.</em></h1>
         <p class="intro">Manage Codex and Claude Code across local and SSH projects. Invite teammates into an agent session, link sessions so they share context, move Git worktrees between machines, hand off work between agents, and queue tasks for when a project is idle.</p>
-        <p class="hero-news"><span class="beta-tag">Beta</span> <a href="#collaboration">Session collaboration and Shumi Sync are here</a></p>
+        <p class="hero-news">New in 0.13: <a href="#usage-limits">Continue work after a usage limit resets</a></p>
         <div class="hero-actions">
           <a class="button button-primary" href="#install">Install Shumi</a>
           <a class="button button-secondary" href="#demo">Try the demo</a>
@@ -288,10 +307,11 @@
       <div class="workflow-features">
         <article class="workflow-feature" id="collaboration">
           <div class="workflow-copy">
-            <p class="feature-tag">Live in 0.11 <span class="beta-tag">Beta</span></p>
+            <p class="feature-tag">Shared sessions <span class="beta-tag">Beta</span></p>
             <h3>Collaborate on an agent session with your team</h3>
             <p>Invite people into a session. Sign in to Shumi Sync with GitHub, choose <strong>Start collaboration</strong> on a session, and send the share ID and a shared key privately. Collaborators join from one of their own sessions, or when they start a new one with <kbd>n</kbd>. Collaborators’ messages arrive live, usually within a second, and are added to each prompt, including prompts typed in native Codex and Claude Code windows, so everyone’s agents work from the same conversation.</p>
             <p>Messages are encrypted with the shared key before they leave your machine. As the owner you set a guest limit, approve or deny each guest, pause, rotate the key, or end the collaboration for everyone. Shared sessions, and the project branches they belong to, show a <span class="cloud-icon" role="img" aria-label="cloud"></span>. Collaborators never get access to your terminal or checkout.</p>
+            <p>Press <kbd>e</kbd> then <kbd>w</kbd> to chat with the people in the session, or <kbd>e</kbd> then <kbd>f</kbd> to see who is online on a map. Everyone in the session can see who is online. Your country stays hidden until you choose to show it.</p>
           </div>
           <figure class="workflow-preview">
             <figcaption>Sample collaboration <span><kbd>e</kbd> <kbd>l</kbd></span></figcaption>
@@ -305,6 +325,23 @@
               <li><span>rio <small>Guest · Codex</small></span><span class="status status-input">Pending</span></li>
             </ul>
             <p class="workflow-checkpoint"><span>Guests</span> 2 of 8 · <kbd>a</kbd> approve · <kbd>d</kbd> deny</p>
+          </figure>
+        </article>
+        <article class="workflow-feature" id="global-chat">
+          <div class="workflow-copy">
+            <p class="feature-tag">Global chat</p>
+            <h3>Find people to work with in global chat</h3>
+            <p>Press <kbd>F2</kbd> to talk with other Shumi users. Post a request in <strong>Tasks</strong>, collect replies, and let people ask to join. When you accept someone, Shumi sends them an encrypted invitation to a session you choose.</p>
+            <p>Link a request to one of your sessions and turn the replies you select into a prompt you can edit. Give contributors permission to update progress, and mark the request resolved when it’s done.</p>
+            <p>Global chat is public, needs a Shumi Sync sign-in and shows your GitHub username. Reading, posting requests and asking to join are free. Messages and replies cost 1 Shumi Point.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample requests <kbd>F2</kbd></figcaption>
+            <ul class="workflow-preview-list">
+              <li><span>Test the ARM64 build <small>alex · 4 replies</small></span><span class="status status-ready">Open</span></li>
+              <li><span>Speed up index rebuild <small>sam · 7 replies</small></span><span class="status status-working">In progress</span></li>
+              <li><span>Review the install guide <small>rio · 3 replies</small></span><span class="status status-unread">In review</span></li>
+            </ul>
           </figure>
         </article>
         <article class="workflow-feature" id="shared-memory">
@@ -373,6 +410,21 @@
             </ul>
           </figure>
         </article>
+        <article class="workflow-feature" id="usage-limits">
+          <div class="workflow-copy">
+            <p class="feature-tag">New in 0.13</p>
+            <h3>Continue after a usage limit resets</h3>
+            <p>Turn on <strong>Continue after limit</strong> for a Codex or Claude Code session. When its 5-hour or weekly limit resets, Shumi asks the agent to continue the interrupted work. It’s off by default, and you choose it for each session.</p>
+            <p>Queued tasks need no setting. A task stopped by a limit waits, then continues in the same session and worktree. Keep Shumi open and your computer awake for the reset. If you miss it, Shumi catches up later.</p>
+          </div>
+          <figure class="workflow-preview">
+            <figcaption>Sample sessions <span><kbd>e</kbd> <kbd>b</kbd></span></figcaption>
+            <ul class="workflow-preview-list">
+              <li><span>Fix search tests <small>Claude Code · Limit reached</small></span><span class="status status-working">Continues 7:00 PM</span></li>
+              <li><span>Benchmark index <small>Codex · Limit reached</small></span><span class="status status-input">Waiting for quota</span></li>
+            </ul>
+          </figure>
+        </article>
         <article class="workflow-feature">
           <div class="workflow-copy">
             <h3>See which sessions need your attention</h3>
@@ -430,6 +482,14 @@
         <details>
           <summary>Can Codex and Claude Code work on the same task?</summary>
           <p>Yes. Press <kbd>S</kbd> to hand off a session with an editable checkpoint and recent exchanges, or press <kbd>C</kbd> to share a conversation so both agents’ replies appear in one timeline and you choose who answers next.</p>
+        </details>
+        <details>
+          <summary>Can Shumi continue work after a usage limit?</summary>
+          <p>Yes. Select a session, press <kbd>e</kbd> then <kbd>b</kbd>, and turn on <strong>Continue after limit</strong>. After the 5-hour or weekly limit resets, Shumi sends the agent one message asking it to continue. The setting is off by default. Shumi must be open and the computer awake, or it catches up later. Shumi never answers approvals for you. Queued tasks that a limit stops continue after the reset without this setting.</p>
+        </details>
+        <details>
+          <summary>What are Shumi Points?</summary>
+          <p>Shumi Points pay for messages and replies in global chat, at 1 point each. You earn them for the tokens Codex and Claude Code use, once you turn on earning in <strong>F5 → Shumi Points</strong>. Points have no cash value and can’t be transferred. If you post a request, you can mark someone’s reply as helpful, which returns the point it cost them.</p>
         </details>
         <details>
           <summary>Which platforms are supported?</summary>
